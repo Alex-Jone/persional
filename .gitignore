@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.gitkeep
+*.py
+server.js
+vite.config.js

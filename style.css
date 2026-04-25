@@ -1,0 +1,458 @@
+/* ===== 基础重置 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #000;
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', 'Exo 2', sans-serif;
+  color: #e0e0e0;
+  user-select: none;
+}
+
+canvas {
+  display: block;
+}
+
+/* ===== 标题栏 ===== */
+#title-bar {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#title-bar h1 {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(100, 180, 255, 0.5);
+}
+
+#title-bar p {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 6px;
+  color: rgba(180, 210, 255, 0.7);
+  margin-top: 4px;
+}
+
+/* ===== 控制面板 ===== */
+#control-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 60px;
+  width: 200px;
+  background: rgba(10, 14, 30, 0.85);
+  border: 1px solid rgba(100, 160, 255, 0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  z-index: 10;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.panel-header {
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(180, 210, 255, 0.9);
+  border-bottom: 1px solid rgba(100, 160, 255, 0.15);
+  cursor: pointer;
+}
+
+.panel-body {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(200, 220, 255, 0.8);
+  cursor: pointer;
+}
+
+.toggle-row input[type="checkbox"] {
+  appearance: none;
+  width: 36px;
+  height: 18px;
+  background: rgba(60, 80, 120, 0.5);
+  border-radius: 9px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.toggle-row input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: rgba(150, 180, 220, 0.8);
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.toggle-row input[type="checkbox"]:checked {
+  background: rgba(60, 130, 255, 0.6);
+}
+
+.toggle-row input[type="checkbox"]:checked::after {
+  left: 20px;
+  background: #fff;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(200, 220, 255, 0.8);
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  height: 4px;
+  appearance: none;
+  background: rgba(60, 80, 120, 0.5);
+  border-radius: 2px;
+  outline: none;
+}
+
+.slider-row input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #6496ff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#speed-value {
+  min-width: 28px;
+  text-align: right;
+  font-size: 11px;
+  color: rgba(140, 180, 255, 0.9);
+}
+
+.view-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+}
+
+.view-buttons button {
+  padding: 5px 2px;
+  font-size: 11px;
+  font-family: 'Noto Sans SC', sans-serif;
+  background: rgba(60, 100, 180, 0.2);
+  border: 1px solid rgba(100, 160, 255, 0.2);
+  border-radius: 6px;
+  color: rgba(180, 210, 255, 0.8);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-buttons button:hover {
+  background: rgba(60, 130, 255, 0.4);
+  border-color: rgba(100, 160, 255, 0.5);
+  color: #fff;
+}
+
+/* ===== 快捷键提示 ===== */
+#shortcuts-hint {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: rgba(150, 180, 220, 0.5);
+  z-index: 10;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ===== 返回全景按钮 ===== */
+#btn-back-overview {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  padding: 8px 20px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  background: rgba(10, 14, 30, 0.8);
+  border: 1px solid rgba(100, 160, 255, 0.3);
+  border-radius: 8px;
+  color: rgba(180, 210, 255, 0.9);
+  cursor: pointer;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s;
+}
+
+#btn-back-overview:hover {
+  background: rgba(60, 130, 255, 0.3);
+  border-color: rgba(100, 160, 255, 0.6);
+}
+
+/* ===== 星球详情弹窗 ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+}
+
+.modal-card {
+  width: 680px;
+  max-width: 92vw;
+  max-height: 88vh;
+  background: rgba(10, 16, 36, 0.92);
+  border: 1px solid rgba(100, 160, 255, 0.25);
+  border-radius: 16px;
+  overflow: hidden;
+  transform: scale(0.9) translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.active .modal-card {
+  transform: scale(1) translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: rgba(180, 210, 255, 0.6);
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: #fff;
+}
+
+.modal-content {
+  display: flex;
+  padding: 32px;
+  gap: 28px;
+}
+
+.modal-left {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#detail-canvas {
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(100, 160, 255, 0.2);
+}
+
+.drag-hint {
+  font-size: 11px;
+  color: rgba(150, 180, 220, 0.5);
+}
+
+.modal-right {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.modal-right h2 {
+  font-family: 'Exo 2', 'Noto Sans SC', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.name-en {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(140, 180, 255, 0.7);
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.modal-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.modal-tags span {
+  padding: 3px 12px;
+  font-size: 12px;
+  background: rgba(60, 130, 255, 0.15);
+  border: 1px solid rgba(100, 160, 255, 0.25);
+  border-radius: 20px;
+  color: rgba(180, 210, 255, 0.85);
+}
+
+.modal-params {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  margin-bottom: 18px;
+}
+
+.modal-params .param {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modal-params .param-label {
+  font-size: 11px;
+  color: rgba(150, 180, 220, 0.6);
+}
+
+.modal-params .param-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(220, 235, 255, 0.95);
+}
+
+.modal-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(200, 215, 240, 0.85);
+  margin-bottom: 20px;
+}
+
+.btn-back {
+  padding: 8px 24px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  background: rgba(60, 130, 255, 0.2);
+  border: 1px solid rgba(100, 160, 255, 0.3);
+  border-radius: 8px;
+  color: rgba(180, 210, 255, 0.9);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-back:hover {
+  background: rgba(60, 130, 255, 0.4);
+}
+
+/* ===== 星球名称标签 ===== */
+.planet-label {
+  color: rgba(200, 220, 255, 0.85);
+  font-family: 'Exo 2', 'Noto Sans SC', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+/* ===== 加载画面 ===== */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: #050810;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.8s ease;
+}
+
+#loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(60, 130, 255, 0.2);
+  border-top-color: rgba(100, 160, 255, 0.8);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-content p {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 16px;
+  color: rgba(180, 210, 255, 0.7);
+  letter-spacing: 2px;
+}
+
+.loading-progress {
+  font-size: 13px;
+  color: rgba(100, 160, 255, 0.6);
+  margin-top: 8px;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  #title-bar h1 {
+    font-size: 20px;
+  }
+
+  .modal-content {
+    flex-direction: column;
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .modal-params {
+    grid-template-columns: 1fr;
+  }
+
+  #control-panel {
+    width: 170px;
+    bottom: 50px;
+  }
+
+  #shortcuts-hint {
+    font-size: 9px;
+  }
+}
